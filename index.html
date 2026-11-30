@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free online image tools. Compress images directly in your browser, privately and without uploading files.">
+  <meta name="theme-color" content="#101512">
+  <meta property="og:title" content="ImageTools — Free Online Image Tools">
+  <meta property="og:description" content="Compress and convert images in your browser. Free, fast and private.">
+  <title>ImageTools — Free Online Image & QR Tools</title>
+  <link rel="canonical" href="https://example.com/">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ImageTools home"><span class="brand-mark">I</span><span>Image<span class="green">Tools</span></span></a>
+    <nav class="nav"><a href="#tools" data-i18n="navTools">Tools</a><a href="#about" data-i18n="navAbout">About</a></nav>
+    <div class="actions">
+      <button class="ghost small" id="language" type="button" aria-label="Change language">UA</button>
+      <button class="ghost small" id="theme" type="button" aria-label="Toggle theme">☼</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">FREE ONLINE TOOLS · PRIVATE BY DESIGN</span></div>
+      <h1 data-i18n="heroTitle">Everything you need<br>for your <span class="green">images.</span></h1>
+      <p class="hero-copy" data-i18n="heroText">Simple, powerful image and QR tools that run right in your browser. No uploads. No account. No fuss.</p>
+      <a class="primary" href="#compressor" data-i18n="tryCompressor">Try Image Compressor <span>↘</span></a>
+      <div class="trust-row"><span>✓ <span data-i18n="trust1">100% browser-based</span></span><span>✓ <span data-i18n="trust2">No registration</span></span><span>✓ <span data-i18n="trust3">Free to use</span></span></div>
+    </section>
+
+    <section class="tool-section" id="compressor">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / IMAGE TOOLS</div><h2 data-i18n="compressTitle">Image Compressor</h2><p data-i18n="compressDesc">Reduce image file size while keeping good visual quality.</p></div>
+        <span class="tag">READY TO USE</span>
+      </div>
+      <div class="compress-card">
+        <div class="upload-area" id="dropzone">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="upload-icon">↑</div>
+          <h3 data-i18n="dropTitle">Drop an image here</h3>
+          <p data-i18n="dropText">or choose a file from your device</p>
+          <button class="primary" id="chooseFile" type="button" data-i18n="chooseFile">Choose image</button>
+          <small data-i18n="fileLimit">JPG, PNG or WebP · Up to 20 MB</small>
+        </div>
+        <div class="editor hidden" id="editor">
+          <div class="preview-wrap"><img id="preview" alt="Selected image preview"></div>
+          <div class="settings">
+            <div class="file-line"><div><strong id="fileName">image.jpg</strong><small id="fileMeta"></small></div><button id="removeFile" class="text-button" data-i18n="remove">Remove</button></div>
+            <label class="field-label" for="quality"><span data-i18n="quality">Quality</span><strong id="qualityValue">80%</strong></label>
+            <input id="quality" type="range" min="10" max="100" value="80">
+            <label class="field-label" for="format" data-i18n="outputFormat">Output format</label>
+            <select id="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG (lossless)</option></select>
+            <button class="primary full" id="compress" type="button" data-i18n="compressButton">Compress image</button>
+            <div class="result hidden" id="result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <p class="privacy-note">🔒 <span data-i18n="privacy">Your image never leaves your device. Processing happens locally in your browser.</span></p>
+    </section>
+
+    <section class="tool-section hidden" id="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow">TOOL</div><h2 id="wsTitle"></h2><p id="wsDesc"></p></div>
+        <button class="ghost small" id="wsClose" type="button" aria-label="Close tool">✕</button>
+      </div>
+      <div class="compress-card" id="wsBody"></div>
+      <p class="privacy-note">🔒 <span data-i18n="privacy">Your image never leaves your device. Processing happens locally in your browser.</span></p>
+    </section>
+
+    <section class="tool-section" id="tools">
+      <div class="section-heading"><div><div class="eyebrow">02 / TOOLBOX</div><h2 data-i18n="moreTitle">Explore all tools</h2><p data-i18n="moreDesc">A growing collection of useful tools, all in one place.</p></div></div>
+      <div class="tool-grid" id="toolGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div><div class="eyebrow">BUILT FOR EVERYDAY WORK</div><h2 data-i18n="aboutTitle">Your files stay yours.</h2></div>
+      <p data-i18n="aboutText">ImageTools is designed around privacy and simplicity. Image processing happens on your device, so your photos are not uploaded to our servers.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="./"><span class="brand-mark">I</span><span>Image<span class="green">Tools</span></span></a><span>© <span id="year"></span> ImageTools</span><div><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="mailto:hello@example.com">Contact</a></div></footer>
+  <script src="./vendor/qrcode.js" defer></script>
+  <script src="./vendor/jsQR.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./tools.js" defer></script>
+</body>
+</html>
